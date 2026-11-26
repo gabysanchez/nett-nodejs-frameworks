@@ -20,13 +20,35 @@ nett-nodejs-frameworks/
 | --- | --- |
 | [`01-nodejs/class-01`](01-nodejs/class-01/README.md) | Un primer servidor HTTP con rutas para listar, filtrar y eliminar eventos. En `challenges/` hay ejercicios de JavaScript y TypeScript sobre referencias, el bucle de eventos, asincronía y búsqueda en arrays. |
 | [`01-nodejs/class-02`](01-nodejs/class-02/README.md) | Una API con el código separado en módulos para las rutas, los datos, la validación y las utilidades HTTP. Añade consultas por ID, creación y reemplazo de eventos. |
-| [`02-express/`](02-express/) | Espacio reservado para las prácticas con Express. |
+| [`02-express/`](02-express/) | Un CRUD de eventos con Express y TypeScript. |
 | [`03-nestjs/`](03-nestjs/) | Espacio reservado para las prácticas con NestJS. |
 | [`bruno/`](bruno/) | Colección de peticiones HTTP compartida por las prácticas. |
 
 ## Arrancar una práctica
 
 Las prácticas de Node.js requieren Node.js 22.16.0 o superior. Entra en la carpeta de la clase, ejecuta `npm install` y sigue el comando de arranque de su README. Usa `npm start` para la Clase 01 y `npm run dev` para la Clase 02.
+
+## CRUD con Express
+
+Entra en `02-express/events-api` y ejecuta `npm install` y `npm run dev`. La API escucha en `http://localhost:3000`.
+
+| Operación | Petición |
+| --- | --- |
+| Listar eventos | `GET /events` |
+| Consultar un evento | `GET /events/:id` |
+| Crear un evento | `POST /events` |
+| Reemplazar los datos de un evento | `PUT /events/:id` |
+| Eliminar un evento | `DELETE /events/:id` |
+
+`POST` y `PUT` reciben los mismos tres campos en el cuerpo JSON. En Bruno, usa **Replace Event** para probar `PUT`.
+
+```json
+{
+  "title": "Taller de Express",
+  "date": "2027-05-12",
+  "capacity": 20
+}
+```
 
 ## Probar la API con Bruno
 
