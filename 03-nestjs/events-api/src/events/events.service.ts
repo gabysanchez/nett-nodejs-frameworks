@@ -1,46 +1,57 @@
 import { Injectable } from '@nestjs/common';
-
-export interface Event {
-  id: number;
-  title: string;
-  date: string;
-  capacity: number;
-  availableSeats: number;
-}
-
-const nextYear = new Date().getUTCFullYear() + 1;
+import { createInitialEvents } from './data/events.data.js';
+import { Event } from './interfaces/events.interface.js';
+import { CreateEventDto } from './dto/create-event.dto.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
 
 @Injectable()
 export class EventsService {
-  private events: Event[] = [
-    {
-      id: 1,
-      title: 'Conferencia de Node.js',
-      date: `${nextYear}-03-10`,
-      capacity: 30,
-      availableSeats: 30,
-    },
-    {
-      id: 2,
-      title: 'Workshop de TypeScript',
-      date: `${nextYear}-04-15`,
-      capacity: 12,
-      availableSeats: 12,
-    },
-    {
-      id: 3,
-      title: 'Introducción a NestJS',
-      date: `${nextYear}-05-20`,
-      capacity: 20,
-      availableSeats: 20,
-    },
-  ];
+  private readonly events = createInitialEvents();
 
   findAll(): Event[] {
     return this.events;
   }
 
-  findById(id: number): Event | undefined {
-    return this.events.find((event) => event.id === id);
+  findById(id: number): Event {
+    const event = this.events.find((event) => event.id === id);
+
+    if (!event) {
+      throw new Error(`Event with ID ${id} not found`);
+    }
+
+    return event;
+  }
+
+  create({ title, date, capacity }: CreateEventDto): Event {
+    const event: Event = {
+      id: this.events.length + 1,
+      title,
+      date,
+      capacity,
+      availableSeats: capacity,
+    };
+    this.events.push(event);
+    return event;
+  }
+
+  update(
+    id: number,
+    { title, date, capacity }: UpdateEventDto,
+  ): Event | undefined {
+    const event = this.findById(id);
+
+    if (!event) return undefined;
+
+    event.title = title ?? event.title;
+    event.date = date ?? event.date;
+    event.capacity = capacity ?? event.capacity;
+    event.availableSeats = capacity ?? event.availableSeats;
+
+    return event;
+  }
+
+  remove(id: number): void {
+    const event = this.findById(id);
+    this.events.splice(this.events.indexOf(event), 1);
   }
 }

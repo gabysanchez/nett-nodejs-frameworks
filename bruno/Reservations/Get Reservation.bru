@@ -1,0 +1,20 @@
+meta {
+  name: Get Reservation
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/reservation/{{reservationid}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  reservationid: 1
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
