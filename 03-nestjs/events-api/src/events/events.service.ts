@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { createInitialEvents } from './data/events.data.js';
 import { Event } from './interfaces/events.interface.js';
 import { CreateEventDto } from './dto/create-event.dto.js';
@@ -16,7 +16,7 @@ export class EventsService {
     const event = this.events.find((event) => event.id === id);
 
     if (!event) {
-      throw new Error(`Event with ID ${id} not found`);
+      throw new NotFoundException(`Event with ID ${id} not found`);
     }
 
     return event;
